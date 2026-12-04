@@ -8,7 +8,9 @@
 
 ## Download Seneca
 
-[Open the latest stable release](https://github.com/sebasnyc/project-seneca-downloads/releases/latest)
+[Download the latest Seneca release](https://github.com/sebasnyc/project-seneca-prototype/releases/latest)
+
+If your existing app checks this repository, open **Settings → Updates** and upgrade to **0.16.6**. That version switches your app to the prototype repository for future updates. [One-time transition release](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.16.6)
 
 Choose the file for your device under **Assets**.
 
@@ -20,7 +22,7 @@ Choose the file for your device under **Assets**.
 
 Installed copies can check for the latest stable release in Settings → Updates. Windows installed copies can install the update there. On Mac, Seneca downloads and verifies the update for your processor, then you replace the app in Applications.
 
-[All releases](https://github.com/sebasnyc/project-seneca-downloads/releases) · [0.15.0 prerelease](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.15.0)
+[Older releases](https://github.com/sebasnyc/project-seneca-downloads/releases) · [0.15.0 prerelease](https://github.com/sebasnyc/project-seneca-downloads/releases/tag/v0.15.0)
 
 **Windows 11 x64.** Choose Setup.exe to install or the complete Portable.zip to run without installing.
 

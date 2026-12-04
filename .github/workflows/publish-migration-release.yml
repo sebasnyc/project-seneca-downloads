@@ -1,0 +1,74 @@
+name: Publish the desktop migration release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: desktop-migration-release
+
+jobs:
+  publish:
+    if: github.repository == 'sebasnyc/project-seneca-downloads' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_REPO: sebasnyc/project-seneca-prototype
+      TAG: v0.16.6
+    steps:
+      - name: Verify and publish the transition installers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir packages
+          gh api "repos/$SOURCE_REPO/releases/tags/$TAG" > source.json
+          jq -e '
+            .tag_name == env.TAG and .draft == false and .prerelease == false and
+            .target_commitish == "bcb11b9aa3272709160c6373019fd186f13dce94" and
+            ([.assets[].name] | sort) == ([
+              "Seneca-0.16.6-Windows-x64-Setup.exe",
+              "Seneca-0.16.6-Windows-x64-Portable.zip",
+              "Seneca-0.16.6-Windows-x64-Portable.7z",
+              "Seneca-0.16.6-macOS-arm64.zip",
+              "Seneca-0.16.6-macOS-x86_64.zip",
+              "SHA256SUMS.txt", "SHA256SUMS-macOS-arm64.txt",
+              "SHA256SUMS-macOS-x86_64.txt", "build-info.json"
+            ] | sort) and
+            all(.assets[]; .state == "uploaded" and .size > 0 and (.digest | test("^sha256:[0-9a-f]{64}$")))
+          ' source.json
+          gh release download "$TAG" --repo "$SOURCE_REPO" --dir packages
+          jq -r '.assets[] | [.digest[7:], .name] | join("  ")' source.json > SHA256SUMS
+          (cd packages && sha256sum --strict --check ../SHA256SUMS)
+
+          cat > notes.md <<'NOTES'
+          Seneca 0.16.6 is the one-time update that moves existing desktop installations to the prototype repository. This release contains the same verified packages as the official prototype release.
+
+          On Windows, open **Settings → Updates** to install the update. On Mac, use **Settings → Updates** to download the archive for your Mac, then replace Seneca.app in Applications. If you use the Windows portable edition or your version predates the updater, download the package for your device and update manually.
+
+          After installing 0.16.6, Seneca checks [the prototype repository](https://github.com/sebasnyc/project-seneca-prototype/releases/latest) for future stable updates.
+          NOTES
+
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft > target.json 2>/dev/null; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --latest=false \
+              --title "Seneca 0.16.6 · Update source migration" --notes-file notes.md
+          else
+            jq -e '.isDraft == true' target.json
+          fi
+
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.tag_name == env.TAG and .draft) | .assets[].name' > uploaded.txt
+          for path in packages/*; do
+            if ! grep -Fxq "${path##*/}" uploaded.txt; then
+              gh release upload "$TAG" "$path" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > target-releases.json
+          jq -e --slurpfile source source.json '
+            def verified: [.assets[] | select(.state == "uploaded") | {name, size, digest}] | sort_by(.name);
+            [.[] | select(.tag_name == env.TAG and .draft)] | length == 1 and
+            (.[0] | verified) == ($source[0] | verified)
+          ' target-releases.json
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease=false --latest
