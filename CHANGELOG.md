@@ -4,6 +4,8 @@ Seneca is my desktop study companion: an ivory-and-gold droid with an ancient-fu
 
 **[Download the latest release](https://github.com/sebasnyc/project-seneca-downloads/releases/latest)**
 
+Seneca 0.16.5 brings **Opportunities** to the stable app: track internships, jobs, research projects and scholarships with deadlines and an application checklist, search trusted sites, and ask Seneca for help with an unsent draft. It also adds Cloud Study and keeps local tutor training from 0.16.4. [0.16.5 release notes](release-notes/0.16.5.md)
+
 Seneca 0.16.4 adds a review screen for local tutor training, password-protected training exports, and an optional tool to train and run a local tutor. [0.16.4 release notes](release-notes/0.16.4.md)
 
 Seneca 0.16.2 adds draggable stars, saved graph layouts, a local graph for each note, a note switcher, back and forward navigation, and clearer avatar theme controls. [0.16.2 release notes](release-notes/0.16.2.md)
