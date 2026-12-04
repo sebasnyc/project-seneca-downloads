@@ -1,0 +1,4 @@
+{
+  "framework": "nextjs",
+  "crons": [{"path": "/api/delete-accounts", "schedule": "40 4 * * *"}]
+}
