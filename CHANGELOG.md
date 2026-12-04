@@ -4,7 +4,7 @@ Seneca is my desktop study companion: an ivory-and-gold droid with an ancient-fu
 
 **[Download the latest release](https://github.com/sebasnyc/project-seneca-downloads/releases/latest)**
 
-Seneca 0.16.0 adds six themes in Settings → Appearance. Pick colors for the windows and menus, and give Seneca the same look or his own. Every window gets a cyberpunk HUD style, alongside the 0.15 Home, setup, calendar and capture improvements. [0.16.0 release notes](release-notes/0.16.0.md)
+Seneca 0.16.0 brings together the offline Markdown Second Brain, a constellation graph, encrypted note-conflict copies, Guided Tutor, evidence-based practice, and six themes in Settings → Appearance. The editor and graph follow the window theme, and the avatar colors can be chosen separately. [0.16.0 release notes](release-notes/0.16.0.md)
 
 Under **Assets**, choose **Setup.exe** to install, or the complete **Portable.zip** for a portable Windows copy. For Mac, choose **macOS-arm64.zip** (Apple Silicon) or **macOS-x86_64.zip** (Intel), expand it and move Seneca.app to Applications. Both Mac downloads require macOS 14 or newer and passed their frozen-app checks. No Python or Node installation is needed. Builds are unsigned prototypes, so Windows may show a publisher/reputation warning.
 
@@ -26,7 +26,7 @@ The companion is 20% smaller with softer ivory/gold shading, solar teleport effe
 
 Avatar quick chat, subject/topic workspaces, selected documents and citations, deadlines/plans, quizzes/flashcards, optional activity XP, Fish Audio/speaker choice, local security checks and installed sign-in startup remain available.
 
-This repo contains release downloads, notices and publishing infrastructure. Seneca’s application source development stays private. Team members can install and test public downloads without access to the source repo. Please avoid including API keys or personal chat content in issue reports.
+This repo contains release downloads, notices and publishing infrastructure. The [challenge repository](https://github.com/sebasnyc/project-seneca-prototype) brings together the desktop source, website, and judging materials. Team members can install and test public downloads without access to the source repo. Please avoid including API keys or personal chat content in issue reports.
 
 Seneca uses **PolyForm Noncommercial 1.0.0**, with the required Sebastian Canales copyright and Seneca project-credit notices. See [LICENSE.md](LICENSE.md), [NOTICE.txt](NOTICE.txt), and the third-party notices bundled with each app download.
 

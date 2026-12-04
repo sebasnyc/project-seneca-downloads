@@ -6,15 +6,15 @@
 - Ask a question from the desktop companion or continue in Home.
 - Save class notes and captures, and bring difficult material back for review.
 
-## Download Seneca 0.14.1
+## Download Seneca 0.16.0
 
 [Latest release, notes, and checksums](https://github.com/sebasnyc/project-seneca-downloads/releases/latest)
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.14.1/Seneca-0.14.1-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.14.1/Seneca-0.14.1-Windows-x64-Portable.zip) |
-| Mac with Apple Silicon | [Download for arm64](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.14.1/Seneca-0.14.1-macOS-arm64.zip) |
-| Mac with Intel | [Download for x86_64](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.14.1/Seneca-0.14.1-macOS-x86_64.zip) |
+| Windows x64 | [Installer](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.16.0/Seneca-0.16.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.16.0/Seneca-0.16.0-Windows-x64-Portable.zip) |
+| Mac with Apple Silicon | [Download for arm64](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.16.0/Seneca-0.16.0-macOS-arm64.zip) |
+| Mac with Intel | [Download for x86_64](https://github.com/sebasnyc/project-seneca-downloads/releases/download/v0.16.0/Seneca-0.16.0-macOS-x86_64.zip) |
 
 Installed copies can check for the latest stable release in Settings → Updates. Windows installed copies can install the update there. On Mac, Seneca downloads and verifies the update for your processor, then you replace the app in Applications.
 
@@ -26,4 +26,4 @@ Installed copies can check for the latest stable release in Settings → Updates
 
 Seneca saves study data on your device. You review the text before sending a cloud tutor request.
 
-[Release history](CHANGELOG.md) · [License](LICENSE.md) · [Artwork and credit](NOTICE.txt)
+[Challenge source and demo guide](https://github.com/sebasnyc/project-seneca-prototype) · [Release history](CHANGELOG.md) · [License](LICENSE.md) · [Artwork and credit](NOTICE.txt)
