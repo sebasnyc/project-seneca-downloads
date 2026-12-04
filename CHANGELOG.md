@@ -4,7 +4,9 @@ Seneca is my desktop study companion: an ivory-and-gold droid with an ancient-fu
 
 **[Download the latest release](https://github.com/sebasnyc/project-seneca-downloads/releases/latest)**
 
-Seneca 0.16.1 brings everything from the 0.15 and 0.16 work together: a Markdown second brain with linked notes and a graph, a guided tutor with reviewed practice, six themes that also recolor Seneca, optional accounts and an Opportunities tracker. [0.16.1 release notes](release-notes/0.16.1.md)
+Seneca 0.16.2 adds draggable stars, saved graph layouts, a local graph for each note, a note switcher, back and forward navigation, and clearer avatar theme controls. [0.16.2 release notes](release-notes/0.16.2.md)
+
+The 0.16.1 development draft includes optional accounts and the Opportunities tracker. [Draft notes](release-notes/0.16.1.md)
 
 Seneca 0.16.0 brings together the offline Markdown Second Brain, a constellation graph, encrypted note-conflict copies, Guided Tutor, evidence-based practice, and six themes in Settings → Appearance. The editor and graph follow the window theme, and the avatar colors can be chosen separately. [0.16.0 release notes](release-notes/0.16.0.md)
 
