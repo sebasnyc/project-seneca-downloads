@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 REPO = 'sebasnyc/project-seneca-downloads'
-SOURCE = 'sebasnyc/project-seneca'
+SOURCE = os.environ.get('SENECA_SOURCE_REPO', 'sebasnyc/project-seneca-prototype')
 WORKFLOW = 'Seneca desktop packages'
 MAX_BYTES = 512 * 1024 * 1024
 
@@ -99,8 +99,9 @@ def main():
     meta = json.loads(gh('api', f'repos/{SOURCE}/actions/runs/{run}'))
     if meta['name'] != WORKFLOW or meta['conclusion'] != 'success' or meta['head_sha'] != commit:
         raise ValueError('Source run is not a successful package build of the expected commit.')
-    if subprocess.run(['gh', 'release', 'view', tag], capture_output=True).returncode == 0:
-        raise ValueError('This version already has a release.')
+    existing = next((r for r in json.loads(gh('api', f'repos/{REPO}/releases?per_page=30')) if r['tag_name'] == tag), None)
+    if existing and (not existing['draft'] or existing['assets']):
+        raise ValueError('This version already has a published release or uploaded assets.')
     notes = Path('release-notes') / f'{version}.md'
     if not notes.is_file():
         raise ValueError('Missing release notes.')
@@ -114,7 +115,10 @@ def main():
         paths += mac(tmp / 'Seneca-macOS-x86_64', version, commit, 'x86_64')
         if len({p.name for p in paths}) != len(paths):
             raise ValueError('Duplicate asset names.')
-        gh('release', 'create', tag, '--draft', '--title', f'Seneca {version}', '--notes-file', str(notes), '--target', 'main')
+        if existing:
+            gh('release', 'edit', tag, '--title', f'Seneca {version}', '--notes-file', str(notes))
+        else:
+            gh('release', 'create', tag, '--draft', '--title', f'Seneca {version}', '--notes-file', str(notes), '--target', 'main')
         gh('release', 'upload', tag, *(str(p) for p in paths))
         release = next(r for r in json.loads(gh('api', f'repos/{REPO}/releases?per_page=20')) if r['tag_name'] == tag)
         assets = {a['name']: a for a in release['assets']}
@@ -122,7 +126,7 @@ def main():
             a = assets[p.name]
             if a['size'] != p.stat().st_size or a.get('digest') != 'sha256:' + sha(p):
                 raise ValueError(f'Uploaded asset mismatch: {p.name}')
-        gh('release', 'edit', tag, '--draft=false', '--latest')
+        gh('release', 'edit', tag, '--draft=false', '--prerelease=false', '--latest')
         print(f'https://github.com/{REPO}/releases/tag/{tag}')
 
 
